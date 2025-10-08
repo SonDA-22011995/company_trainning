@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="training_course_search_view" model="ir.ui.view">
+            <field name="name">training_course_search_view</field>
+            <field name="model">training.course</field>
+            <field name="arch" type="xml">
+                <search string="Search Opportunities">
+                    <field name="description"/>
+                    <field name="name"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="training_course_form_view" model="ir.ui.view">
+            <field name="name">training_course_form_view</field>
+            <field name="model">training.course</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="description"/>
+                                <field name="start_date"/>
+                            </group>
+                            <group>
+                                <field name="training_instructor_ids" widget="many2many_tags"/>
+                                <field name="total_employee_learn"/>
+                                <field name="end_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Sessions">
+                                <field name="session_ids">
+                                    <form>
+                                        <group>
+                                            <field name="date"/>
+                                            <field name="address"/>
+                                            <field name="training_employee_ids" widget="many2many_tags"/>
+                                        </group>
+                                    </form>
+                                    <list editable="bottom">
+                                        <field name="date"/>
+                                        <field name="address"/>
+                                        <field name="training_employee_ids" widget="many2many_tags"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="training_course_list_view" model="ir.ui.view">
+            <field name="name">training_course_list_view</field>
+            <field name="model">training.course</field>
+            <field name="arch" type="xml">
+                <list string="Tags">
+                    <field name="description"/>
+                    <field name="name"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="training_course_model_action" model="ir.actions.act_window">
+            <field name="name">Training Course</field>
+            <field name="res_model">training.course</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new item
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

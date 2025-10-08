@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+          <menuitem id="company_training_menu_root" name="Company Training">
+            <menuitem id="company_training_menu_first_level_menu" name="Category">
+                 <menuitem id="company_training_employee_training_session" action="training_employee_model_action"/>
+                <menuitem id="company_training_model_training_session" action="training_session_model_action"/>
+                <menuitem id="company_training_model_training_instructor" action="training_instructor_model_action"/>
+                <menuitem id="company_training_model_training_course" action="training_course_model_action"/>
+                <menuitem id="company_training_model_training_feedback" action="training_feedback_model_action"/>
+            </menuitem>
+          </menuitem>
+    </data>
+</odoo>

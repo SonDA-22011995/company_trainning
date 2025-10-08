@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="training_instructor_search_view" model="ir.ui.view">
+            <field name="name">training_instructor_search_view</field>
+            <field name="model">training.instructor</field>
+            <field name="arch" type="xml">
+                <search string="Search Opportunities">
+                    <field name="code"/>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="training_instructor_form_view" model="ir.ui.view">
+            <field name="name">training_instructor_form_view</field>
+            <field name="model">training.instructor</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="email"/>
+                            </group>
+                            <group>
+                                <field name="experience"/>
+                                <field name="training_course_ids" widget="many2many_tags" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="training_instructor_list_view" model="ir.ui.view">
+            <field name="name">training_instructor_list_view</field>
+            <field name="model">training.instructor</field>
+            <field name="arch" type="xml">
+                <list string="Tags">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="email"/>
+                    <field name="experience"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="training_instructor_model_action" model="ir.actions.act_window">
+            <field name="name">Training Instructor</field>
+            <field name="res_model">training.instructor</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new item
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>
